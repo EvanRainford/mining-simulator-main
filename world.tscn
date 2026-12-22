@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bvaa6yw5da3bf"]
+
+[ext_resource type="Script" uid="uid://6gt2kef4uyj0" path="res://player.gd" id="1_f3sb7"]
+[ext_resource type="Script" path="res://mining.gd" id="2_mining"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c1kwx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c1kwx"]
+
+[node name="World" type="Node3D" unique_id=139510479]
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1319224279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(30, 1, 30)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2119699782]
+transform = Transform3D(0.7071068, -0.61237246, 0.35355335, 0, 0.49999997, 0.86602545, -0.7071068, -0.61237246, 0.35355335, 0, 0.07092464, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=225940447]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 20, 12)
+current = true
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=179908841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_f3sb7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1612890946]
+mesh = SubResource("CapsuleMesh_c1kwx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=314154261]
+shape = SubResource("CapsuleShape3D_c1kwx")
+[node name="Mining" type="Node3D" parent="."]
+script = ExtResource("2_mining")
