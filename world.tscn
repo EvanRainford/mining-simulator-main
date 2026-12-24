@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://bvaa6yw5da3bf"]
 
 [ext_resource type="Script" uid="uid://6gt2kef4uyj0" path="res://player.gd" id="1_f3sb7"]
-[ext_resource type="Script" path="res://mining.gd" id="2_mining"]
+[ext_resource type="Script" uid="uid://cdhp8w6prt1cn" path="res://mining.gd" id="2_mining"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_c1kwx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c1kwx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fj7yv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tlwt5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj7yv"]
+bg_color = Color(0.14117648, 0.34117648, 0.6509804, 1)
 
 [node name="World" type="Node3D" unique_id=139510479]
 
@@ -31,5 +38,26 @@ mesh = SubResource("CapsuleMesh_c1kwx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=314154261]
 shape = SubResource("CapsuleShape3D_c1kwx")
-[node name="Mining" type="Node3D" parent="."]
+
+[node name="Mining" type="Node3D" parent="." unique_id=1521058138]
 script = ExtResource("2_mining")
+
+[node name="Rock" type="StaticBody3D" parent="Mining" unique_id=1900727789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.75, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mining/Rock" unique_id=1879194276]
+mesh = SubResource("BoxMesh_fj7yv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mining/Rock" unique_id=307601851]
+shape = SubResource("BoxShape3D_tlwt5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Mining" unique_id=1840569123]
+
+[node name="Label" type="Label" parent="Mining/CanvasLayer" unique_id=1481193334]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ShopButton" type="Button" parent="Mining/CanvasLayer" unique_id=1376790784]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_fj7yv")
