@@ -22,6 +22,12 @@ albedo_texture = SubResource("NoiseTexture2D_aqk2v")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c1kwx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qs27b"]
+albedo_color = Color(0.5019608, 0.33333334, 0.18431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwbse"]
+albedo_color = Color(0.54901963, 0.36862746, 0.21176471, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
 albedo_color = Color(0.5372549, 0.5921569, 0.62352943, 1)
 
@@ -72,6 +78,16 @@ mesh = SubResource("CapsuleMesh_c1kwx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=314154261]
 shape = SubResource("CapsuleShape3D_c1kwx")
+
+[node name="PickaxeHandle" type="CSGBox3D" parent="Player" unique_id=1008844865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.6, 0)
+size = Vector3(0.2, 0.2, 1.4)
+material = SubResource("StandardMaterial3D_qs27b")
+
+[node name="PickaxeHead" type="CSGBox3D" parent="Player/PickaxeHandle" unique_id=1632404985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.65)
+size = Vector3(1, 0.25, 0.25)
+material = SubResource("StandardMaterial3D_dwbse")
 
 [node name="Mining" type="Node3D" parent="." unique_id=1521058138]
 script = ExtResource("2_mining")
