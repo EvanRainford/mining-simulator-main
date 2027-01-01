@@ -30,6 +30,8 @@ func _ready():
 	shop.text = "Buy pickaxe"
 	shop.add_theme_font_size_override("font_size", 24)
 	shop.focus_mode = Control.FOCUS_NONE
+	# Signal tutorial: https://www.youtube.com/watch?v=T77UppeZtnk
+	# When the button is pressed, upgrade the pickaxe.
 	shop.pressed.connect(upgrade_pickaxe)
 	update_info()
 func upgrade_pickaxe():
