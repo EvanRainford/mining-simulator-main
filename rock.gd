@@ -7,13 +7,13 @@ extends StaticBody3D
 @export var value = 1
 @export var max_health = 3
 
-var health= 3
-@onready var game= get_parent()
+var health = 3
+@onready var game = get_parent()
 
 func _ready():
 	health = max_health
 	input_event.connect(_on_click)
-	var material= StandardMaterial3D.new()
+	var material = StandardMaterial3D.new()
 	material.albedo_color = Color("89979f")
 	if ore_name == "Iron":
 		material.albedo_color = Color("b96d50")
@@ -24,9 +24,8 @@ func _ready():
 	$MeshInstance3D.material_override = material
 	
 func _on_click(_camera, event, _position, _normal, _shape):
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT and visible:
-			mine()
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and visible:
+		mine()
 			
 func mine():
 	if game.pickaxe < pickaxe_needed:
@@ -37,12 +36,13 @@ func mine():
 		game.message = "Move closer to " + ore_name
 		game.update_info()
 		return
-	health -= game.damage
+	health=health - game.damage
 	if health > 0:
 		game.message = ore_name + " health: " + str(health)
 		game.update_info()
 		return
-	game.coins += value
+	game.coins=game.coins+value
+	
 	game.message = "Mined " + ore_name + "! +" + str(value) + " coins"
 	game.record_ore(ore_name)
 	game.update_info()

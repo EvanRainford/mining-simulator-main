@@ -1,32 +1,32 @@
 extends Node3D
-# coins for upgrades
-var coins= 0
-var pickaxe= 1
-var damage= 1
-var pickaxe_name= "Wood"
-var next_upgrade= "Stone - 2 coins"
-var message= "Move close, then click the rock"
-var got_iron= false
-var got_gold= false
-var got_diamond= false
-var unlock_label= Label.new()
-@onready var player= $"../Player"
-@onready var pickaxe_head= $"../Player/PickaxeHandle/PickaxeHead"
-@onready var info= $CanvasLayer/Label
-@onready var shop= $CanvasLayer/ShopButton
-@onready var coin_label= $CanvasLayer/CoinLabel
-@onready var shop_label= $CanvasLayer/ShopLabel
+# The coins is used to buy pickaxe upgrades
+var coins = 0
+var pickaxe = 1
+var damage = 1
+var pickaxe_name = "Wood"
+var next_upgrade = "Stone - 2 coins"
+var message = "Move close, then click the rock"
+var found_iron = false
+var found_gold = false
+var found_diamond = false
+var unlock_label = Label.new()
+@onready var player = $"../Player"
+@onready var pickaxe_head = $"../Player/PickaxeHandle/PickaxeHead"
+@onready var info = $CanvasLayer/Label
+@onready var shop = $CanvasLayer/ShopButton
+@onready var coin_label = $CanvasLayer/CoinLabel
+@onready var shop_label = $CanvasLayer/ShopLabel
 func _ready():
-	# info panel
-	var panel= ColorRect.new()
+	# A dark panel makes the game info easy to read.
+	var panel = ColorRect.new()
 	panel.position = Vector2(0, 430)
 	panel.size = Vector2(1152, 218)
 	panel.color = Color("40372e")
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$CanvasLayer.add_child(panel)
 	$CanvasLayer.move_child(panel, 0)
-	# coin bar
-	var top_bar= ColorRect.new()
+	# Top bar for the coin counter
+	var top_bar = ColorRect.new()
 	top_bar.size = Vector2(1152, 48)
 	top_bar.color = Color("40372e")
 	top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -51,38 +51,35 @@ func _ready():
 	shop.add_theme_font_size_override("font_size", 24)
 	shop.focus_mode = Control.FOCUS_NONE
 	# Signal tutorial: https://www.youtube.com/watch?v=T77UppeZtnk
-	# When the button is pressed, upgrade the pickaxe.
+	# upgrade button
 	shop.pressed.connect(upgrade_pickaxe)
 	update_info()
 func upgrade_pickaxe():
-	if pickaxe == 1 and coins >= 2:
-		coins -= 2
-		pickaxe = 2
-		damage = 2
-		pickaxe_name = "Stone"
-		pickaxe_head.material.albedo_color = Color("777777")
-		next_upgrade = "Iron - 3 coins"
-		message = "Stone pickaxe: 2 damage"
-	elif pickaxe == 2 and coins >= 3:
-		coins -= 3
-		pickaxe = 3
-		damage = 3
-		pickaxe_name = "Iron"
-		next_upgrade = "Diamond - 4 coins"
-		pickaxe_head.material.albedo_color = Color("c9cdd1")
-		message = "Iron pickaxe: 3 damage"
-	elif pickaxe == 3 and coins >= 4:
-		coins -= 4
-		pickaxe = 4
-		damage = 4
-		pickaxe_name = "Diamond"
-		pickaxe_head.material.albedo_color = Color("40dce8")
-		next_upgrade = "Max"
-		message = "Diamond pickaxe: 4 damage!"
-	elif pickaxe == 4:
+	var price=pickaxe+1
+	if pickaxe == 4:
 		message = "Your pickaxe is fully upgraded"
-	else:
+	elif pickaxe < 1 or pickaxe > 3 or coins < price:
 		message = "Not enough coins - mine more rocks"
+	else:
+		coins-=price
+		pickaxe=pickaxe+1
+		damage = pickaxe
+		
+		if pickaxe == 2:
+			pickaxe_name = "Stone"
+			pickaxe_head.material.albedo_color = Color("777777")
+			next_upgrade = "Iron - 3 coins"
+			message = "Stone pickaxe: 2 damage"
+		elif pickaxe == 3:
+			pickaxe_name = "Iron"
+			pickaxe_head.material.albedo_color = Color("c9cdd1")
+			next_upgrade = "Diamond - 4 coins"
+			message = "Iron pickaxe: 3 damage"
+		else:
+			pickaxe_name = "Diamond"
+			pickaxe_head.material.albedo_color = Color("4bdce8")
+			next_upgrade = "Max"
+			message = "Diamond pickaxe: 4 damage!"
 	update_info()
 func update_info():
 	coin_label.text = "Coins: " + str(coins)
@@ -106,20 +103,20 @@ func update_info():
 	info.text += "\nGoal: Orange Iron | Yellow Gold | Blue Diamond"
 	info.text += "\nMove: WASD | Click to mine"
 	info.text += "\nFound:"
-	if got_iron:
+	if found_iron:
 		info.text += " Iron"
-	if got_gold:
+	if found_gold:
 		info.text += " Gold"
-	if got_diamond:
+	if found_diamond:
 		info.text += " Diamond"
 
 
 func record_ore(ore_name):
 	if ore_name == "Iron":
-		got_iron = true
+		found_iron = true
 	elif ore_name == "Gold":
-		got_gold = true
+		found_gold = true
 	elif ore_name == "Diamond":
-		got_diamond = true
-	if got_iron and got_gold and got_diamond:
+		found_diamond = true
+	if found_iron and found_gold and found_diamond:
 		message = "YOU WIN! You mined all 3 ores!"
