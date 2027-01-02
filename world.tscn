@@ -158,6 +158,14 @@ offset_right = 8.0
 offset_bottom = 8.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_fj7yv")
 
+[node name="CoinLabel" type="Label" parent="Mining/CanvasLayer" unique_id=1028791649]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ShopLabel" type="Label" parent="Mining/CanvasLayer" unique_id=1800743452]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1643369795]
 environment = SubResource("Environment_aqk2v")
 

@@ -9,10 +9,13 @@ var message= "Move close, then click the rock"
 var got_iron= false
 var got_gold= false
 var got_diamond= false
+var unlock_label= Label.new()
 @onready var player= $"../Player"
 @onready var pickaxe_head= $"../Player/PickaxeHandle/PickaxeHead"
 @onready var info= $CanvasLayer/Label
 @onready var shop= $CanvasLayer/ShopButton
+@onready var coin_label= $CanvasLayer/CoinLabel
+@onready var shop_label= $CanvasLayer/ShopLabel
 func _ready():
 	# info panel
 	var panel= ColorRect.new()
@@ -22,11 +25,28 @@ func _ready():
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$CanvasLayer.add_child(panel)
 	$CanvasLayer.move_child(panel, 0)
+	# coin bar
+	var top_bar= ColorRect.new()
+	top_bar.size = Vector2(1152, 48)
+	top_bar.color = Color("40372e")
+	top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$CanvasLayer.add_child(top_bar)
+	$CanvasLayer.move_child(top_bar, 0)
+	coin_label.position = Vector2(24, 8)
+	coin_label.add_theme_font_size_override("font_size", 28)
+	# The latest ore unlock stays in the top bar.
+	unlock_label.position = Vector2(400, 8)
+	unlock_label.add_theme_font_size_override("font_size", 24)
+	unlock_label.add_theme_color_override("font_color", Color("ffdf78"))
+	unlock_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$CanvasLayer.add_child(unlock_label)
+	shop_label.position = Vector2(750, 445)
+	shop_label.add_theme_font_size_override("font_size", 20)
 	info.position = Vector2(24, 440)
 	info.add_theme_font_size_override("font_size", 20)
 	# Shop button
-	shop.position = Vector2(790, 560)
-	shop.size = Vector2(300, 50)
+	shop.position = Vector2(750, 560)
+	shop.size = Vector2(370, 50)
 	shop.text = "Buy pickaxe"
 	shop.add_theme_font_size_override("font_size", 24)
 	shop.focus_mode = Control.FOCUS_NONE
@@ -62,11 +82,26 @@ func upgrade_pickaxe():
 	elif pickaxe == 4:
 		message = "Your pickaxe is fully upgraded"
 	else:
-		message = "Not enough coins"
+		message = "Not enough coins - mine more rocks"
 	update_info()
 func update_info():
-	info.text = "Coins: " + str(coins) + " | Pickaxe: " + pickaxe_name
-	info.text += "\nNext: " + next_upgrade
+	coin_label.text = "Coins: " + str(coins)
+	info.text = "Pickaxe: " + pickaxe_name + " | Damage: " + str(damage)
+	shop.text = "Buy " + next_upgrade
+	shop_label.text = "PICKAXE SHOP\nMine rocks to earn coins\n"
+	if pickaxe == 1:
+		shop_label.text += "Stone: 2 damage, mines Iron"
+	elif pickaxe == 2:
+		shop_label.text += "Iron: 3 damage, mines Gold"
+		unlock_label.text = "You can now mine Iron!"
+	elif pickaxe == 3:
+		shop_label.text += "Diamond: 4 damage, mines Diamond"
+		unlock_label.text = "You can now mine Gold!"
+	else:
+		shop_label.text += "All upgrades bought"
+		unlock_label.text = "You can now mine Diamond!"
+		shop.text = "Fully upgraded"
+		shop.disabled = true
 	info.text += "\n" + message
 	info.text += "\nGoal: Orange Iron | Yellow Gold | Blue Diamond"
 	info.text += "\nMove: WASD | Click to mine"
